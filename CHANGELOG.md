@@ -6,6 +6,31 @@ All notable changes to `phil/terms-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.4.0-alpha - 2026-12-11
+
+A third table, `phil_terms_reminder`, notes the reminders of the day. See [Upgrading
+from 0.3](doc/installation.md#upgrading-from-03).
+
+### Security
+
+- Requires Symfony UX 3.9 (`symfony/ux-toolkit`, `symfony/ux-twig-component`), for its hardening of the requests the
+  components answer; earlier versions are no longer accepted.
+- Refuses `easycorp/easyadmin-bundle` before 5.11 when it is installed, 5.11 escaping the formatted value of
+  `ColorField` in its `title` attribute and bounding the page number of an index; the advisories fixed in 5.10.1 and
+  5.10.2 (GHSA-c5xv-2j99-45jj, GHSA-79rr-99xc-qph7, GHSA-h56q-w6ch-5948, GHSA-mfxg-4563-r7p4, GHSA-h72x-jh3r-wmqj) stay
+  excluded.
+
+### Added
+
+- A member is reminded of a version once a day of the site's time zone, `timezone` of the configuration (UTC by
+  default), however many times the scheduled run is delivered — two workers without a shared lock, a message Messenger
+  delivers again, a schedule more frequent than a day.
+  `SendTermsRemindersHandler` claims each batch in `ReminderLog`, the new port, before it sends it, sends only the
+  members not claimed yet that day, releases the batch when the notifier fails so that the retry sends it, and forgets
+  the days before at the end of the run. `DbalReminderLog` keeps the claims in `phil_terms_reminder`, whose primary key
+  on policy, version, member and day refuses a second claim. The erasure of `AcceptancesPrivacy` deletes the member's
+  claims and reports `phil_terms_reminder` as deleted.
+
 ## 0.3.3-alpha - 2026-12-08
 
 ### Security
