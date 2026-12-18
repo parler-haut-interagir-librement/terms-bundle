@@ -1,5 +1,7 @@
-<!-- phil-dev source-sha256=3a36beeea1fe00e5e12b7db202cee1da7d10cc1a3a0acb1947875723845d813e -->
+<!-- phil-dev source-sha256=d2c178c8835029eb3bd5dcaa15071af34498f6b3c007056ca17eb523a1d4d859 -->
 # phil/terms-bundle
+
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/parler-haut-interagir-librement/terms-bundle/badge)](https://scorecard.dev/viewer/?uri=github.com/parler-haut-interagir-librement/terms-bundle)
 
 **Des conditions d'utilisation versionnées pour Symfony : chaque version publiée une seule fois, chaque acceptation
 conservée, et un membre sollicité de nouveau quand les conditions changent.**
@@ -94,7 +96,7 @@ $terms->accept($member->id, 'terms', 1, AcceptanceChannel::Api);
 
 ## Prérequis
 
-PHP 8.5 ou plus récent, `phil/email-address` 0.1, Symfony 8.2 ou plus récent, Doctrine DBAL 4.5 ou plus récent, Twig
+PHP 8.5 ou plus récent, `phil/email-address` 0.1, Symfony 8.2.2 ou plus récent, Doctrine DBAL 4.5 ou plus récent, Twig
 3.21 ou plus récent et Symfony UX Twig Component 3.7 ou plus récent, avec les recettes du kit PHIL UX — ou du kit Shadcn
 — installées par le Symfony UX Toolkit. Doctrine ORM, la console, le composant de formulaires, le planificateur, le
 traducteur, EasyAdmin, `phil/ip-anonymizer`, `phil/legal-notices-bundle`, `phil/notifications-bundle`,

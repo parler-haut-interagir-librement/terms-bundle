@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=d34b300ed74315a599203dbe3e3f81411ed3363b995be06ca4b4bfbae0bd461c -->
+<!-- phil-dev source-sha256=dfe85080469f7387fe40eb0b278e83eb8bdbd19e1cd7a83b1d9b69836c50a542 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,26 @@
 Tous les changements notables de `phil/terms-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.5.2-alpha - 2026-12-18
+
+### Modifié
+
+- Les dépendances de développement prennent `phil/notifications-bundle` 0.7, la version mineure publiée le 2026-12-16,
+  et aucune plus ancienne.
+- Les dépendances de développement prennent `phil/ux-kit-bundle`, le nouveau nom de `phil/ux-kit`, que les suggestions
+  nomment aussi.
+
+### Sécurité
+
+- Exige `symfony/ux-twig-component` en 3.9.1 : la version de sécurité de Symfony UX du 2026-12-16 l'associe au
+  `symfony/ux-live-component` corrigé, qui l'exige, et les versions antérieures ne sont plus acceptées.
+  `symfony/ux-twig-component` n'a pas d'avis propre ; les avis de `symfony/ux-live-component` qu'il accompagne :
+  `CVE-2026-152708`, `CVE-2026-152709`, `CVE-2026-152722`, `CVE-2026-152727`, `CVE-2026-152733`, `CVE-2026-152734` et
+  `CVE-2026-153407`.
+- Refuse `symfony/form` avant la 8.2.2 quand il est installé : le paquet s'en sert à l'exécution quand l'application
+  l'a, et les versions de sécurité de Symfony du 2026-12-16 corrigent les avis sur les versions antérieures, qui ne sont
+  plus acceptées. Les avis corrigés : `symfony/form` `CVE-2026-151734` et `CVE-2026-149616`.
 
 ## 0.5.1-alpha - 2026-12-16
 
