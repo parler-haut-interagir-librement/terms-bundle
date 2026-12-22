@@ -123,14 +123,12 @@ configuration by hand, as below.
 The pages draw their parts with recipes of the PHIL UX kit, installed in the application by the Symfony UX Toolkit:
 
 ```sh
-for recipe in alert badge button checkbox field input native-select table textarea; do
+for recipe in alert badge button checkbox field input select table textarea; do
     php bin/console ux:install $recipe --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
 done
 ```
 
-A site on Tailwind installs the same nine recipes from the Shadcn kit of the Toolkit instead (`--kit=shadcn`), with
-`label` and `separator`, which its recipes call, and Symfony UX Icons. `PhilTermsBundle::RECIPES` lists them. The
-recipes are found in the components subdirectory of the Toolkit's configuration, or in `kit_subdirectory`
+`PhilTermsBundle::RECIPES` lists the nine recipes. They are found in the components subdirectory of the Toolkit's configuration, or in `kit_subdirectory`
 ([Configuration](configuration.md)).
 
 ## Mount the routes

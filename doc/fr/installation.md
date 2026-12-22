@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=3dc3b4773ec6d422fff3eca142bc8558274647995aeca60fab261586d700038f -->
+<!-- phil-dev source-sha256=6e2c44ffca5d8c608b24bec284f3d0232276b7a69f1de76a27828ef372010c55 -->
 # Installation
 
 ## Prérequis
@@ -126,14 +126,12 @@ Les pages dessinent leurs parties avec des recettes du kit PHIL UX, installées 
 Toolkit :
 
 ```sh
-for recipe in alert badge button checkbox field input native-select table textarea; do
+for recipe in alert badge button checkbox field input select table textarea; do
     php bin/console ux:install $recipe --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
 done
 ```
 
-Un site sous Tailwind installe plutôt les mêmes neuf recettes depuis le kit Shadcn du Toolkit (`--kit=shadcn`), avec
-`label` et `separator`, que ses recettes appellent, et Symfony UX Icons. `PhilTermsBundle::RECIPES` les énumère. Les
-recettes se trouvent dans le sous-répertoire des composants de la configuration du Toolkit, ou dans `kit_subdirectory`
+`PhilTermsBundle::RECIPES` énumère les neuf recettes. Elles se trouvent dans le sous-répertoire des composants de la configuration du Toolkit, ou dans `kit_subdirectory`
 ([Configuration](configuration.md)).
 
 ## Monter les routes

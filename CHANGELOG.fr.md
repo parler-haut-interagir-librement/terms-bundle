@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=dfe85080469f7387fe40eb0b278e83eb8bdbd19e1cd7a83b1d9b69836c50a542 -->
+<!-- phil-dev source-sha256=a1beb4e8504eaedd723ec68da65d6c005d90430385cae842315212271a605b74 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,29 @@
 Tous les changements notables de `phil/terms-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.6.0-alpha - 2026-12-22
+
+### Modifié
+
+- **Rupture.** Les pages dessinent la recette `Select` de `phil/ux-kit-bundle` là où elles dessinaient
+  `NativeSelect`, que le kit y a fondue : installer `select` au lieu de `native-select`. Le contrôle est le même
+  `select`, sous le `data-slot` `select`, ses options sous `select-option`.
+- Les dépendances de développement prennent `phil/ujo` 0.3, la version mineure publiée le 2026-12-18, et aucune plus
+  ancienne.
+- La page d'acceptation et le formulaire de publication suivent la nouvelle `Alert` de `phil/ux-kit-bundle` : un
+  refus est en `danger`, et aucun avis rendu avec la page ne prend de rôle dynamique.
+
+### Retiré
+
+- Le kit Shadcn du Symfony UX Toolkit n'est plus pris en charge : les pages sont dessinées par `phil/ux-kit-bundle`
+  seul, et les dépendances de développement perdent `symfony/ux-toolkit` et `twig/html-extra`.
+
+### Sécurité
+
+- Exige `twig/twig` 3.32.1 : la version de sécurité de Twig du 2026-12-21 corrige les avis sur les versions antérieures,
+  qui ne sont plus acceptées. Les avis corrigés : `CVE-2026-156287` (élevé), `CVE-2026-156288`, `CVE-2026-156285` et
+  `CVE-2026-156286`.
 
 ## 0.5.2-alpha - 2026-12-18
 

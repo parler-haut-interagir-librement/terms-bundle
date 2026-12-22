@@ -49,7 +49,7 @@ final class AdminTest extends TestCase
         self::assertStringContainsString('<td data-slot="table-cell" class="isTableCell">en, fr</td>', $html);
         self::assertSame(2, substr_count($html, 'No version yet.'));
         self::assertStringNotContainsString('data-slot="alert"', $html);
-        self::assertStringContainsString('<p data-slot="alert-title" class="isAlertTitle"><strong>The version was published.</strong></p>', (string) $this->controller($kit)->list(Request::create('/?done=published'))->getContent());
+        self::assertMatchesRegularExpression('~<div data-slot="alert">\s*<p data-slot="alert-title"><strong>The version was published.</strong></p>~', (string) $this->controller($kit)->list(Request::create('/?done=published'))->getContent());
         self::assertStringNotContainsString('data-slot="alert"', (string) $this->controller($kit)->list(Request::create('/admin/terms/?done=other'))->getContent());
     }
 
@@ -66,9 +66,9 @@ final class AdminTest extends TestCase
         self::assertStringContainsString('<meta name="robots" content="noindex">', $html);
         self::assertStringContainsString('name="texts[en]"', $html);
         self::assertStringContainsString('name="texts[fr]"', $html);
-        self::assertStringContainsString('<select data-slot="native-select" data-size="default" id="phil-terms-format" name="format">', $html);
-        self::assertStringContainsString('<option data-slot="native-select-option" value="ujo">UJO document</option>', $html);
-        self::assertStringContainsString('<option data-slot="native-select-option" value="text" selected="">Plain text</option>', $html);
+        self::assertStringContainsString('<select data-slot="select" data-size="default" id="phil-terms-format" name="format">', $html);
+        self::assertStringContainsString('<option data-slot="select-option" value="ujo">UJO document</option>', $html);
+        self::assertStringContainsString('<option data-slot="select-option" value="text" selected="">Plain text</option>', $html);
         self::assertStringContainsString('<input type="checkbox" data-slot="checkbox" id="phil-terms-material" name="material" value="1" aria-describedby="phil-terms-material-help">', $html);
         self::assertStringContainsString('<label data-slot="field-label" class="isFieldLabel" for="phil-terms-text-fr">Text (fr)</label>', $html);
         self::assertStringContainsString('Time zone America/Toronto', $html);
@@ -161,7 +161,7 @@ final class AdminTest extends TestCase
         $html = (string) $response->getContent();
 
         self::assertSame(422, $response->getStatusCode());
-        self::assertMatchesRegularExpression('~role="alert">\s*<p data-slot="alert-title" class="isAlertTitle"><strong>'.preg_quote(htmlspecialchars($message, \ENT_QUOTES | \ENT_HTML5), '~').'</strong></p>~', $html);
+        self::assertMatchesRegularExpression('~<div data-slot="alert" class="isDanger">\s*<p data-slot="alert-title"><strong>'.preg_quote(htmlspecialchars($message, \ENT_QUOTES | \ENT_HTML5), '~').'</strong></p>~', $html);
         self::assertSame([], $kit->catalog->versions('terms'));
     }
 

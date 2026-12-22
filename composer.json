@@ -36,7 +36,7 @@
         "symfony/service-contracts": "^3.8",
         "symfony/translation-contracts": "^3.8",
         "symfony/ux-twig-component": "^3.9.1",
-        "twig/twig": "^3.31.1"
+        "twig/twig": "^3.32.1"
     },
     "require-dev": {
         "doctrine/doctrine-bundle": "^3.4",
@@ -48,7 +48,7 @@
         "phil/notifications-bundle": "^0.7@dev",
         "phil/privacy-bundle": "^0.6@dev",
         "phil/text-diff": "^0.3@dev",
-        "phil/ujo": "^0.2@dev",
+        "phil/ujo": "^0.3@dev",
         "phil/ux-kit-bundle": ">=0.5.0-alpha <1.0",
         "phpunit/phpunit": "^13.4",
         "psr/log": "^3.0",
@@ -67,10 +67,8 @@
         "symfony/translation": "^8.2",
         "symfony/twig-bridge": "^8.2",
         "symfony/twig-bundle": "^8.2",
-        "symfony/ux-toolkit": "^3.9.1",
         "symfony/yaml": "^8.2",
-        "twig/extra-bundle": "^3.31",
-        "twig/html-extra": "^3.31.1"
+        "twig/extra-bundle": "^3.31"
     },
     "conflict": {
         "easycorp/easyadmin-bundle": "<5.11.2",
@@ -85,7 +83,7 @@
         "phil/privacy-bundle": "For the acceptance records in the export and the erasure of a person's data",
         "phil/text-diff": "For the changes between two versions on the public pages",
         "phil/ujo": "For policy texts written as UJO (Universal JSON Output) documents",
-        "phil/ux-kit-bundle": "For the recipes the pages draw — Alert, Badge, Button, Checkbox, Field, Input, NativeSelect, Table, Textarea —, through the Symfony UX Toolkit; or the same recipes from the Shadcn kit of the Toolkit, on Tailwind",
+        "phil/ux-kit-bundle": "For the recipes the pages draw — Alert, Badge, Button, Checkbox, Field, Input, Select, Table, Textarea —, through the Symfony UX Toolkit",
         "symfony/console": "For phil:terms:outstanding, the list of the members who have not accepted",
         "symfony/form": "For the acceptance checkbox added to a signup form",
         "symfony/scheduler": "For the reminders sent on a schedule",
@@ -105,7 +103,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "0.5.x-dev"
+            "dev-main": "0.6.x-dev"
         }
     }
 }

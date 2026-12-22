@@ -6,6 +6,28 @@ All notable changes to `phil/terms-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.6.0-alpha - 2026-12-22
+
+### Changed
+
+- **Break.** The pages draw the `Select` recipe of `phil/ux-kit-bundle` where they drew `NativeSelect`, which the kit
+  merged into it: install `select` in place of `native-select`. The control is the same `select`, under the `data-slot`
+  `select`, its options under `select-option`.
+- The development requirements take `phil/ujo` 0.3, the minor version published on 2026-12-18, and no earlier one.
+- The acceptance page and the publication form follow the new `Alert` of `phil/ux-kit-bundle`: a refusal is in
+  `danger`, and no notice rendered with the page takes a live role.
+
+### Removed
+
+- The Shadcn kit of the Symfony UX Toolkit is no longer supported: the pages are drawn by `phil/ux-kit-bundle` alone,
+  and the development requirements drop `symfony/ux-toolkit` and `twig/html-extra`.
+
+### Security
+
+- Requires `twig/twig` 3.32.1: the security release of Twig of 2026-12-21 fixes the advisories on the earlier versions,
+  which are no longer accepted. The advisories fixed: `CVE-2026-156287` (high), `CVE-2026-156288`, `CVE-2026-156285` and
+  `CVE-2026-156286`.
+
 ## 0.5.2-alpha - 2026-12-18
 
 ### Changed
