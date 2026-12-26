@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=a1beb4e8504eaedd723ec68da65d6c005d90430385cae842315212271a605b74 -->
+<!-- phil-dev source-sha256=0e36cac0adf474392dff309ea53bab2181100e92060669cf74903385e470bcdf -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,23 @@
 Tous les changements notables de `phil/terms-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.6.1-alpha - 2026-12-26
+
+### Modifié
+
+- Les dépendances de développement prennent `phil/notifications-bundle` 0.8, la version mineure qui sort avec lui, et
+  aucune plus ancienne.
+- Les dépendances de développement acceptent `phil/privacy-bundle` 0.7, la version mineure qu'ouvre sa branche
+  principale, ainsi que 0.6.
+- Les dépendances de développement acceptent `phil/ujo` 0.4, la version mineure qu'ouvre sa branche principale, ainsi
+  que 0.3.
+- Les dépendances de développement nomment `phil/bench`, qui exécute les bancs d'essai.
+
+### Sécurité
+
+- Refuse `phil/notifications-bundle` avant la 0.8.0-alpha, sa dernière version de sécurité, quand il est installé ; les
+  versions antérieures ne sont plus acceptées.
 
 ## 0.6.0-alpha - 2026-12-22
 

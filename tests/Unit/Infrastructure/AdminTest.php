@@ -41,12 +41,12 @@ final class AdminTest extends TestCase
         self::assertStringContainsString('<span data-slot="badge" data-variant="outline" class="isBadge isOutline">Not required</span>', $html);
         self::assertStringContainsString('<span data-slot="badge" data-variant="default" class="isBadge">To accept to go on</span>', $html);
         self::assertStringContainsString('class="isButton isOutline" href="/terms/publish">Publish a version</a>', $html);
-        self::assertStringContainsString('<caption data-slot="table-caption" class="isTableCaption">Moments in the time zone America/Toronto.</caption>', $html);
-        self::assertStringContainsString('<th data-slot="table-head" class="isTableHead" scope="col">Published</th>', $html);
+        self::assertStringContainsString('<caption data-slot="table-caption">Moments in the time zone America/Toronto.</caption>', $html);
+        self::assertStringContainsString('<th data-slot="table-head" scope="col">Published</th>', $html);
         // Kept in UTC, shown in the time zone of the administration: 11:00 and 08:30 in UTC.
-        self::assertStringContainsString('<td data-slot="table-cell" class="isTableCell">2026-05-01 07:00</td>', $html);
-        self::assertStringContainsString('<td data-slot="table-cell" class="isTableCell">2026-06-01 04:30</td>', $html);
-        self::assertStringContainsString('<td data-slot="table-cell" class="isTableCell">en, fr</td>', $html);
+        self::assertStringContainsString('<td data-slot="table-cell">2026-05-01 07:00</td>', $html);
+        self::assertStringContainsString('<td data-slot="table-cell">2026-06-01 04:30</td>', $html);
+        self::assertStringContainsString('<td data-slot="table-cell">en, fr</td>', $html);
         self::assertSame(2, substr_count($html, 'No version yet.'));
         self::assertStringNotContainsString('data-slot="alert"', $html);
         self::assertMatchesRegularExpression('~<div data-slot="alert">\s*<p data-slot="alert-title"><strong>The version was published.</strong></p>~', (string) $this->controller($kit)->list(Request::create('/?done=published'))->getContent());
@@ -70,7 +70,7 @@ final class AdminTest extends TestCase
         self::assertStringContainsString('<option data-slot="select-option" value="ujo">UJO document</option>', $html);
         self::assertStringContainsString('<option data-slot="select-option" value="text" selected="">Plain text</option>', $html);
         self::assertStringContainsString('<input type="checkbox" data-slot="checkbox" id="phil-terms-material" name="material" value="1" aria-describedby="phil-terms-material-help">', $html);
-        self::assertStringContainsString('<label data-slot="field-label" class="isFieldLabel" for="phil-terms-text-fr">Text (fr)</label>', $html);
+        self::assertStringContainsString('<label data-slot="field-label" for="phil-terms-text-fr">Text (fr)</label>', $html);
         self::assertStringContainsString('Time zone America/Toronto', $html);
         $withoutUjo = (string) $this->controller($kit, ujo: false)->publish(Request::create('/'), 'terms')->getContent();
         self::assertStringNotContainsString('value="ujo"', $withoutUjo);
@@ -82,7 +82,7 @@ final class AdminTest extends TestCase
         $kit = new Kit(licensing: true);
 
         $html = (string) $this->controller($kit)->publish(Request::create('/'), 'contributions')->getContent();
-        self::assertStringContainsString('<label data-slot="field-label" class="isFieldLabel" for="phil-terms-licence">Licence of the contributions</label>', $html);
+        self::assertStringContainsString('<label data-slot="field-label" for="phil-terms-licence">Licence of the contributions</label>', $html);
         self::assertStringContainsString('<input data-slot="input" id="phil-terms-licence" type="text" name="licence" value="" required="" maxlength="64" pattern="[A-Za-z0-9][A-Za-z0-9.+\-]*" aria-describedby="phil-terms-licence-help">', $html);
         self::assertStringContainsString('The SPDX identifier of the licence', $html);
         self::assertStringNotContainsString('name="licence"', (string) $this->controller($kit)->publish(Request::create('/'), 'terms')->getContent());
