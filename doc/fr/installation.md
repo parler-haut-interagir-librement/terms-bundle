@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=6e2c44ffca5d8c608b24bec284f3d0232276b7a69f1de76a27828ef372010c55 -->
+<!-- phil-dev source-sha256=3bbb8ff34d5ca9d9ebedd2cf6752f765f5e76e7b2dbf20c04e7c4ad5c28aaa83 -->
 # Installation
 
 ## Prérequis
@@ -82,13 +82,50 @@ plateforme de la connexion : la collation par défaut de MySQL 8, `utf8mb4_0900_
 Les collations par défaut de PostgreSQL sont déterministes, égales seulement quand les octets le sont, et SQLite compare
 les octets : leurs colonnes gardent la valeur par défaut.
 
+`utf8mb4_bin` ignore les espaces à la fin d'un texte. Aucune acceptation n'est consignée pour un membre dont
+l'identifiant contient une espace ; un membre qui ne diffère d'un autre que par des espaces finales, dans une requête ou
+un effacement, n'est jamais pris pour lui : le bundle compare aussi les longueurs.
+
+#### Mise à niveau depuis 0.6
+
+Avant la 0.7, les tables que `doctrine:migrations:diff` créait sur MySQL et MariaDB gardaient la collation par défaut de
+la connexion, car l'écouteur de schéma ne donnait pas la plateforme : les clés ignoraient la casse et les accents.
+`doctrine:migrations:diff` écrit maintenant la migration qui amène les colonnes ci-dessus à `utf8mb4_bin` ; exécutez-la
+avec `doctrine:migrations:migrate`. Elle a été essayée sur MySQL 8.4 et MariaDB 11.8. MySQL réécrit les tables et
+retient les écritures pendant ce temps : choisissez un moment calme pour les grandes. Les valeurs ne font que se
+distinguer davantage : chaque ligne est gardée. Sur PostgreSQL et SQLite, le diff n'a rien à écrire pour la collation.
+
+Sans l'ORM, amenez chaque table à ses nouvelles colonnes dans une migration de l'application :
+
+```php
+use Doctrine\DBAL\Schema\Schema;
+use Phil\TermsBundle\Infrastructure\Doctrine\TermsTables;
+
+$manager = $connection->createSchemaManager();
+$tables = TermsTables::configure(Schema::editor()->create(), $connection->getDatabasePlatform())->getTables();
+
+foreach ($tables as $table) {
+    $name = $table->getObjectName()->getUnqualifiedName()->getValue();
+    $current = $manager->introspectTableByUnquotedName($name);
+    $manager->alterTable($manager->createComparator()->compareTables($current, $table));
+}
+```
+
+**Ce que la collation avait déjà confondu reste à réparer.** L'acceptation d'`Ann` laissait passer `ann` et `ánn` sans
+la leur. Chaque acceptation a gardé sa ligne, sous le membre qui l'a donnée : à partir de la migration, elle est
+demandée à qui n'en a pas. Un rappel envoyé à l'un comptait pour l'autre le même jour ; la prochaine exécution l'envoie.
+Un export ou un effacement fait pour `Ann` avant la migration contenait ou effaçait aussi les lignes d'`ann` : une
+acceptation effacée ainsi est demandée de nouveau.
+
+**La porte passe après le deuxième facteur.** La porte écoute à la priorité 5 plutôt que 7, après le deuxième facteur de
+`phil/identity-provider-bundle` ([Acceptation](acceptance.md#avec-un-deuxième-facteur)). Retirez de `gate.exempt_routes`
+les routes de ce bundle inscrites pour sortir de la redirection sans fin. Un écouteur de l'application qui doit passer
+après la porte prend une priorité sous 5.
+
 #### Mise à niveau depuis 0.1
 
-Les tables d'une installation 0.1 sur MySQL ou MariaDB gardaient la collation de la connexion.
-`doctrine:migrations:diff` écrit la migration qui amène les colonnes ci-dessus à `utf8mb4_bin` ; exécutez-la avec
-`doctrine:migrations:migrate`. Le changement ne fait que distinguer davantage les valeurs : aucune ligne existante ne
-brise une clé. Les lignes qu'une collation insensible à la casse avait déjà fusionnées restent fusionnées ; les valeurs
-écrites à partir de la migration sont gardées distinctes. Sur PostgreSQL et SQLite, le diff est vide.
+Les tables d'une installation 0.1 sur MySQL ou MariaDB gardaient la collation de la connexion, et aucune version avant
+la 0.7 n'écrivait la migration qui la change : voir [Mise à niveau depuis 0.6](#mise-à-niveau-depuis-06).
 
 #### Mise à niveau depuis 0.2
 

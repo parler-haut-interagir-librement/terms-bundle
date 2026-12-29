@@ -43,14 +43,16 @@
         "doctrine/orm": "^3.8",
         "easycorp/easyadmin-bundle": "^5.11.2",
         "phil/bench": "^0.1@dev",
+        "phil/identity-provider-bundle": "^0.9@dev",
         "phil/ip-anonymizer": "^0.1@dev",
         "phil/legal-notices": "^0.1@dev || ^0.2@dev",
         "phil/legal-notices-bundle": "^0.2@dev",
-        "phil/notifications-bundle": "^0.8@dev",
+        "phil/notifications-bundle": "^0.9@dev",
         "phil/privacy-bundle": "^0.6@dev || ^0.7@dev",
         "phil/text-diff": "^0.3@dev",
         "phil/ujo": "^0.3@dev || ^0.4@dev",
         "phil/ux-kit-bundle": ">=0.5.0-alpha <1.0",
+        "phil/webauthn-fixtures": "^0.2@dev",
         "phpunit/phpunit": "^13.4",
         "psr/log": "^3.0",
         "symfony/browser-kit": "^8.2.2",
@@ -61,6 +63,8 @@
         "symfony/event-dispatcher": "^8.2",
         "symfony/form": "^8.2.2",
         "symfony/framework-bundle": "^8.2",
+        "symfony/key-management": "^8.2",
+        "symfony/mailer": "^8.2.2",
         "symfony/messenger": "^8.2",
         "symfony/options-resolver": "^8.2",
         "symfony/scheduler": "^8.2",
@@ -73,7 +77,7 @@
     },
     "conflict": {
         "easycorp/easyadmin-bundle": "<5.11.2",
-        "phil/notifications-bundle": "<0.8",
+        "phil/notifications-bundle": "<0.9",
         "symfony/form": "<8.2.2"
     },
     "suggest": {
@@ -105,7 +109,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "0.6.x-dev"
+            "dev-main": "0.7.x-dev"
         }
     }
 }

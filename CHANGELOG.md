@@ -6,6 +6,42 @@ All notable changes to `phil/terms-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.7.0-alpha - 2026-12-29
+
+**When upgrading**: on MySQL and MariaDB, run the migration that the next `doctrine:migrations:diff` writes, which
+brings the keys to `utf8mb4_bin` and keeps every row; a member let through by another's acceptance is asked for their
+own. See [Upgrading from 0.6](doc/installation.md#upgrading-from-06). On PostgreSQL, there is nothing to run.
+
+### Security
+
+- On MySQL and MariaDB, the acceptance of `Ann` no longer lets `ann` or `ánn` through: the schema listener did not give
+  its platform to `TermsTables::configure()`, so that the tables created by `doctrine:migrations:diff` folded case and
+  accents. The export and the erasure of a member's data reached the other's too, and only one of the two got the
+  reminder of the day. The keys now take the `utf8mb4_bin` collation that the documentation promised.
+- On MySQL and MariaDB, the acceptance of a member no longer counts for one whose identifier differs by final spaces
+  only, which `utf8mb4_bin` ignores, and the export or the erasure of the second no longer reaches the acceptances and
+  reminders of the first.
+- Refuses `phil/notifications-bundle` before 0.9.0-alpha, its latest security release, when installed; earlier
+  versions are no longer accepted.
+
+### Fixed
+
+- A member who owes the terms and a second factor of `phil/identity-provider-bundle` signs in again: the gate and the
+  second factor sent them to each other for ever. The gate now runs after the second factor, at the priority 5 in place
+  of 7, and lets through the challenge, its code and the sign-in with a passkey: the second factor first, the terms
+  next, then the page asked for. See [upgrading](doc/installation.md#upgrading-from-06).
+- A member who refuses the terms signs out by the logout a client of OpenID Connect asks for, too.
+- A form sent while a version is to accept no longer gives its address as the page to come back to, which answered `405`
+  after the acceptance: the member goes back to `/`.
+- The answer of the gate, a problem in JSON or a redirect to the acceptance page, carries `Vary: Accept`, so that a
+  cache keeps the two forms apart.
+
+### Changed
+
+- The development requirements take `phil/notifications-bundle` 0.9, the minor version released with it, and no
+  earlier one.
+- The development requirements name `phil/webauthn-fixtures`, which the tests use.
+
 ## 0.6.1-alpha - 2026-12-26
 
 ### Changed
