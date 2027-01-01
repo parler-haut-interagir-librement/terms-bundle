@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=f97c8b8779cd65a665f398d30d8b5a91cb79dc336d6b1fdefefe0fe257b60413 -->
+<!-- phil-dev source-sha256=426a9122a35366aae3f4e657ade8951324fbb4dea6ef2094d0e9a4e3d6088c65 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,30 @@
 Tous les changements notables de `phil/terms-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.7.1-alpha - 2027-01-01
+
+### Modifié
+
+- Les dépendances de développement acceptent `phil/notifications-bundle` 0.10, la version mineure qu'ouvre sa branche
+  principale, ainsi que 0.9.
+- Les dépendances de développement acceptent `phil/legal-notices` et `phil/legal-notices-bundle` 0.3, la version mineure
+  qu'ouvrent leurs branches principales, ainsi que les précédentes.
+- Les dépendances de développement prennent `phil/identity-provider-bundle` 0.10, et rien d'antérieur.
+
+### Sécurité
+
+- Un administrateur qui agit à la place d'un membre, avec le `switch_user` du pare-feu, n'accepte plus les conditions en
+  son nom : la porte le laisse passer, et la page d'acceptation répond `403`.
+- La preuve d'une acceptation nomme le texte qui a été lu : quand la langue du site change entre la page et son
+  formulaire, les textes sont affichés de nouveau dans la nouvelle. Une copie d'`accept.html.twig` reprend le champ
+  caché `locale` et le message `accept.language_changed`.
+
+### Corrigé
+
+- Un membre qui refuse une nouvelle version peut exporter ses données et demander leur effacement : la porte laisse
+  passer les pages de `phil/privacy-bundle`, celles des témoins et des consentements comprises. Voir
+  [la porte](doc/fr/acceptance.md#la-porte).
 
 ## 0.7.0-alpha - 2026-12-29
 
